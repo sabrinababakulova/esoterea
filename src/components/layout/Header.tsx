@@ -1,15 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { Sparkles, Menu, LogOut, User as UserIcon } from "lucide-react";
+import { Sparkles, Menu, LogOut } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
-import { auth, googleProvider } from "@/lib/firebase";
+import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import { signInWithPopup, signOut } from "firebase/auth";
 
 export default function Header() {
     const { user, loading } = useAuth();
 
     const handleSignIn = async () => {
+        if (!isFirebaseConfigured || !auth || !googleProvider) {
+            console.error("Firebase auth is not configured.");
+            return;
+        }
+
         try {
             await signInWithPopup(auth, googleProvider);
         } catch (error) {
@@ -59,7 +64,7 @@ export default function Header() {
                                         {user.displayName?.split(" ")[0] || "Mystic"}
                                     </span>
                                     <button
-                                        onClick={() => signOut(auth)}
+                                        onClick={() => auth && signOut(auth)}
                                         className="p-2 text-foreground/60 hover:text-primary transition-colors bg-surface rounded-full border border-border"
                                         title="Sign Out"
                                     >

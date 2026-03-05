@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
-import { auth, googleProvider } from "@/lib/firebase";
+import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import { signInWithPopup } from "firebase/auth";
 import { Sparkles, X } from "lucide-react";
 
@@ -38,6 +38,11 @@ export default function GlobalGating() {
     }, [loading, user, showPopup]);
 
     const handleSignIn = async () => {
+        if (!isFirebaseConfigured || !auth || !googleProvider) {
+            console.error("Firebase auth is not configured.");
+            return;
+        }
+
         try {
             await signInWithPopup(auth, googleProvider);
             setShowPopup(false);

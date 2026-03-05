@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Sparkles, ArrowRight } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
-import { auth, googleProvider } from "@/lib/firebase";
+import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import { signInWithPopup } from "firebase/auth";
 import GlobalChat from "@/components/community/GlobalChat";
 
@@ -15,6 +15,11 @@ export default function DynamicSection() {
     const authState: string = loading ? 'LOADING' : user ? 'LOGGED_IN' : 'GUEST';
 
     const handleSignIn = async () => {
+        if (!isFirebaseConfigured || !auth || !googleProvider) {
+            console.error("Firebase auth is not configured.");
+            return;
+        }
+
         try {
             await signInWithPopup(auth, googleProvider);
         } catch (error) {

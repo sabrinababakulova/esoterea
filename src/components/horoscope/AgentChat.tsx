@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { ZodiacSign, ZODIAC_SIGNS } from "@/lib/zodiacData";
 import { useAuth } from "@/lib/AuthContext";
-import { db } from "@/lib/firebase";
+import { db, isFirebaseConfigured } from "@/lib/firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { Bot, Send, Sparkles, AlertCircle, Clock } from "lucide-react";
 
@@ -35,14 +35,16 @@ export default function AgentChat({ initialSign }: { initialSign?: ZodiacSign })
 
     // Fetch user cooldowns from Firestore
     useEffect(() => {
-        if (!user) {
+        if (!user || !isFirebaseConfigured || !db) {
             setLoadingTimers(false);
             return;
         }
 
+        const firestore = db;
+
         const fetchCooldowns = async () => {
             try {
-                const docRef = doc(db, "users", user.uid);
+                const docRef = doc(firestore, "users", user.uid);
                 const docSnap = await getDoc(docRef);
 
                 if (docSnap.exists()) {
@@ -116,9 +118,10 @@ export default function AgentChat({ initialSign }: { initialSign?: ZodiacSign })
         setCooldowns(prev => ({ ...prev, [scope as string]: futureTime }));
 
         // Persist to Firestore
-        if (user) {
+        if (user && isFirebaseConfigured && db) {
+            const firestore = db;
             try {
-                const docRef = doc(db, "users", user.uid);
+                const docRef = doc(firestore, "users", user.uid);
                 await setDoc(docRef, {
                     [`last${scope}Use`]: futureTime
                 }, { merge: true });

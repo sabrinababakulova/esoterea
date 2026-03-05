@@ -70,7 +70,7 @@ export default function HeroSection() {
 
                 <button className="group relative inline-flex items-center justify-center bg-primary text-white font-semibold px-8 py-4 rounded-full text-lg overflow-hidden transition-all hover:scale-105 cat-glow shadow-xl">
                     <span className="relative z-10 flex items-center gap-2">
-                        Read Today's Horoscope
+                        Read Today&apos;s Horoscope
                         <Sparkles className="w-5 h-5 group-hover:rotate-12 transition-transform" />
                     </span>
                 </button>
