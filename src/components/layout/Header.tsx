@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Sparkles, Menu, LogOut } from "lucide-react";
+import { useState } from "react";
+import { Sparkles, Menu, LogOut, X } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import { signInWithPopup, signOut } from "firebase/auth";
 
 export default function Header() {
     const { user, loading } = useAuth();
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     const handleSignIn = async () => {
         if (!isFirebaseConfigured || !auth || !googleProvider) {
@@ -84,11 +86,31 @@ export default function Header() {
 
 
                     {/* Mobile Menu Toggle */}
-                    <button className="md:hidden p-2 text-foreground/80 hover:text-primary">
-                        <Menu className="h-6 w-6" />
+                    <button
+                        onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                        className="md:hidden p-2 text-foreground/80 hover:text-primary"
+                        aria-label="Toggle mobile menu"
+                    >
+                        {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
                     </button>
                 </div>
             </div>
+
+            {isMobileMenuOpen && (
+                <div className="md:hidden border-t border-border bg-surface/95 backdrop-blur-md">
+                    <nav className="container mx-auto px-4 py-4 flex flex-col gap-3">
+                        <Link href="/horoscope" className="text-sm font-medium text-foreground/90" onClick={() => setIsMobileMenuOpen(false)}>
+                            Horoscope
+                        </Link>
+                        <Link href="/news" className="text-sm font-medium text-foreground/90" onClick={() => setIsMobileMenuOpen(false)}>
+                            News
+                        </Link>
+                        <Link href="/games" className="text-sm font-medium text-foreground/90" onClick={() => setIsMobileMenuOpen(false)}>
+                            Games
+                        </Link>
+                    </nav>
+                </div>
+            )}
         </header>
     );
 }

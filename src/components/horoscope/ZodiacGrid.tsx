@@ -4,22 +4,31 @@ import { ZODIAC_SIGNS } from "@/lib/zodiacData";
 import { useAuth } from "@/lib/AuthContext";
 import { useRouter } from "next/navigation";
 import { Lock, Sparkles } from "lucide-react";
+import { useState } from "react";
 import Image from "next/image";
 
 export default function ZodiacGrid() {
     const { user } = useAuth();
     const router = useRouter();
+    const [gatingMessage, setGatingMessage] = useState("");
 
     const handleSignClick = (signId: string) => {
         if (user) {
+            setGatingMessage("");
             router.push(`/horoscope/${signId}`);
         } else {
-            alert("Please sign in to read detailed horoscopes and access the Cosmic Agent.");
+            setGatingMessage("Please sign in to read detailed horoscopes and access the Cosmic Agent.");
         }
     };
 
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div>
+            {gatingMessage && (
+                <div className="mb-4 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm text-primary">
+                    {gatingMessage}
+                </div>
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {ZODIAC_SIGNS.map((sign) => (
                 <div
                     key={sign.id}
@@ -77,6 +86,7 @@ export default function ZodiacGrid() {
                     </div>
                 </div>
             ))}
+            </div>
         </div>
     );
 }

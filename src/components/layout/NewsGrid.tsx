@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Newspaper } from "lucide-react";
 
 // Placeholder data for the news section
@@ -8,7 +9,7 @@ const MOCK_NEWS = [
         title: "The Great 'Cosmic-lignment': What It Means For Your Zodiac",
         excerpt: "Jupiter enters Leo this week, bringing unmatched energy to all feline-spirited individuals...",
         category: "Astrology",
-        image: "/api/placeholder/400/300",
+        image: "/images/zodiac_leo.png",
         date: "Oct 24, 2026"
     },
     {
@@ -16,7 +17,7 @@ const MOCK_NEWS = [
         title: "Top 5 Celestial Entities of the Lunar Cycle",
         excerpt: "From midnight zoomies to stolen treats, these cosmic cats couldn't stay out of the spotlight...",
         category: "Entertainment",
-        image: "/api/placeholder/400/300",
+        image: "/images/zodiac_scorpio.png",
         date: "Oct 23, 2026"
     },
     {
@@ -24,7 +25,7 @@ const MOCK_NEWS = [
         title: "Are Magnetic Storms Affecting Your Cat's Mood?",
         excerpt: "Scientists link recent solar flare activity to an increase in unprompted meowing at 3 AM...",
         category: "Science",
-        image: "/api/placeholder/400/300",
+        image: "/images/zodiac_aquarius.png",
         date: "Oct 22, 2026"
     }
 ];
@@ -55,11 +56,14 @@ export default function NewsGrid() {
                             <article className="cat-frame h-full flex flex-col transition-all hover:-translate-y-2 hover:shadow-[0_10px_40px_-15px_rgba(157,114,255,0.3)]">
                                 {/* Image Placeholder */}
                                 <div className="w-full h-48 bg-surface-hover relative overflow-hidden">
+                                    <Image
+                                        src={article.image}
+                                        alt={article.title}
+                                        fill
+                                        className="object-cover opacity-75"
+                                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                    />
                                     <div className="absolute inset-0 bg-gradient-to-t from-surface to-transparent z-10" />
-                                    <div className="absolute inset-0 flex items-center justify-center text-foreground/20">
-                                        {/* Replaced with actual images later */}
-                                        <span className="text-4xl text-primary/30">🐾</span>
-                                    </div>
                                     <span className="absolute top-4 left-4 z-20 px-3 py-1 bg-background/80 backdrop-blur-sm border border-border rounded-full text-xs font-medium text-primary">
                                         {article.category}
                                     </span>

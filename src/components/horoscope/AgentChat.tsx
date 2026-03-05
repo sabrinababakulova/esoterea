@@ -16,6 +16,10 @@ interface CooldownState {
     Monthly: number | null;
 }
 
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+const ONE_WEEK_MS = 7 * ONE_DAY_MS;
+const ONE_MONTH_APPROX_MS = 30 * ONE_DAY_MS;
+
 export default function AgentChat({ initialSign }: { initialSign?: ZodiacSign }) {
     const { user } = useAuth();
 
@@ -110,9 +114,12 @@ export default function AgentChat({ initialSign }: { initialSign?: ZodiacSign })
 
         // Calculate reset times
         const now = new Date().getTime();
-        const futureTime = scope === "Daily" ? now + 86400000 // 1 day
-            : scope === "Weekly" ? now + 604800000 // 1 week
-                : now + 2592000000; // 1 month (approx)
+        const futureTime =
+            scope === "Daily"
+                ? now + ONE_DAY_MS
+                : scope === "Weekly"
+                    ? now + ONE_WEEK_MS
+                    : now + ONE_MONTH_APPROX_MS;
 
         // Optimistically update UI
         setCooldowns(prev => ({ ...prev, [scope as string]: futureTime }));

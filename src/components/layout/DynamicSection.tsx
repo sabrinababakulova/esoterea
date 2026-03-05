@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { auth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import { signInWithPopup } from "firebase/auth";
@@ -12,7 +11,7 @@ export default function DynamicSection() {
 
     // Map Firebase auth to our layout state
     // We will assume normal logged_in means 'LOGGED_IN' for now. We can add custom claims later for 'PREMIUM'.
-    const authState: string = loading ? 'LOADING' : user ? 'LOGGED_IN' : 'GUEST';
+    const authState: "LOADING" | "LOGGED_IN" | "GUEST" = loading ? "LOADING" : user ? "LOGGED_IN" : "GUEST";
 
     const handleSignIn = async () => {
         if (!isFirebaseConfigured || !auth || !googleProvider) {
@@ -86,29 +85,7 @@ export default function DynamicSection() {
                             </div>
                         )}
 
-                        {authState === 'PREMIUM' && (
-                            <div className="max-w-xl relative z-10">
-                                <span className="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-secondary to-primary text-white text-sm font-semibold mb-6 shadow-lg shadow-primary/20">
-                                    Premium Access Active
-                                </span>
-                                <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-6 leading-tight">
-                                    Your Cosmic Dashboard
-                                </h2>
-                                <p className="text-lg text-foreground/70 mb-8 font-sans">
-                                    Welcome to the inner sanctum. Your highly personalized daily readings, tarot spreads, and dream interpretations are ready.
-                                </p>
-                                <div className="grid grid-cols-2 gap-4">
-                                    <Link href="/horoscope" className="bg-surface border border-border p-4 rounded-xl flex items-center justify-between group hover:border-primary transition-all">
-                                        <span className="font-medium text-foreground">Readings</span>
-                                        <ArrowRight className="w-5 h-5 text-primary group-hover:translate-x-1 transition-transform" />
-                                    </Link>
-                                    <Link href="/games" className="bg-surface border border-border p-4 rounded-xl flex items-center justify-between group hover:border-primary transition-all">
-                                        <span className="font-medium text-foreground">Mini Games</span>
-                                        <ArrowRight className="w-5 h-5 text-primary group-hover:translate-x-1 transition-transform" />
-                                    </Link>
-                                </div>
-                            </div>
-                        )}
+
                     </div>
 
                     {/* Right Side: Global Chat (35%) */}
